@@ -3,7 +3,7 @@
   "name": "只狼弹刀余烬包（苇名剑道）",
   "description": "翻滚？那是懦夫才按的键！全职业通用 3 枚苇名弹刀余烬 + 残卷事件：常驻反弹硬露滴，双手武器也能跟 Boss 叮叮当当对掏打铁，弹到对面架势崩塌再一刀忍杀回血回精——犹豫，就会败北！（适配 v145）",
   "author": "蓝波大人",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "scope": "gameplay",
   "api_version": 1,
   "asset": "sekiro_deflect_plugin.dll",

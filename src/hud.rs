@@ -58,6 +58,7 @@ pub(crate) struct SekiroHudState {
     pub has_core: bool,
     pub has_rhapsody: bool,
     pub has_deathblow: bool,
+    pub temp_trial: bool,
     pub native_hardtear: bool,
     pub momentum_stacks: u8,
     pub momentum_rem_tenths: u16,
@@ -349,7 +350,9 @@ impl Renderer {
         let fmts = self.get_formats(s)?;
 
         let mut status = if snap.has_core {
-            if snap.native_hardtear {
+            if snap.temp_trial {
+                String::from("苇名剑意 · 残卷试炼中")
+            } else if snap.native_hardtear {
                 String::from("苇名剑意 · 弹刀就绪")
             } else {
                 String::from("苇名剑意 · 弹刀兜底")

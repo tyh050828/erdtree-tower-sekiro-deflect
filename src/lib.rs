@@ -35,6 +35,7 @@ const ALL_EMBER_IDS: [&str; 3] = [ID_EMBER_CORE, ID_EMBER_RHAPSODY, ID_EMBER_DEA
 
 const ID_EVENT_ASHINA_SCROLL: &str = "tyh050828.sekiro:ashina_scroll";
 const KEY_LAST_EVENT_NODE: &str = "tyh050828.sekiro:last_ev_node";
+const KEY_TEMP_CORE: &str = "tyh050828.sekiro:temp_core";
 
 const BIT_CORE: u32 = 1 << 0;
 const BIT_RHAPSODY: u32 = 1 << 1;
@@ -898,11 +899,14 @@ extern "C" fn hook_on_tick(ctx: *const TowerTickContext) {
             .ok()
             .is_none_or(|fe| fe.hud_state != CSFeManHudState::HideAll);
 
+        let temp_trial = has_core && get_state_string(KEY_TEMP_CORE).as_deref() == Some("1");
+
         hud::update(SekiroHudState {
             visible: fe_visible,
             has_core,
             has_rhapsody,
             has_deathblow,
+            temp_trial,
             native_hardtear: HAS_NATIVE_HARDTEAR.load(Ordering::Relaxed),
             momentum_stacks: MOMENTUM_STACKS.load(Ordering::Relaxed),
             momentum_rem_tenths: ((rem_ms + 99) / 100).min(u64::from(u16::MAX)) as u16,
@@ -926,7 +930,7 @@ pub extern "C" fn erdtree_tower_plugin_init(api: *const TowerPluginApiV1) -> i32
 
     let desc = TowerModDesc {
         id: c"tyh050828.sekiro".as_ptr(),
-        version: c"1.0.0".as_ptr(),
+        version: c"1.0.1".as_ptr(),
         name: c"只狼弹刀余烬包（苇名剑道）".as_ptr(),
         author: c"蓝波大人".as_ptr(),
         scope: SCOPE_GAMEPLAY,
@@ -1015,11 +1019,11 @@ pub extern "C" fn erdtree_tower_plugin_init(api: *const TowerPluginApiV1) -> i32
     match unsafe { damage_hook::install() } {
         Ok(()) => {
             HOOK_INSTALLED.store(true, Ordering::Release);
-            emit_log("loaded sekiro deflect v1.0.0 (Ashina embers + before_hp deflect hook ready)");
+            emit_log("loaded sekiro deflect v1.0.1 (Ashina embers + before_hp deflect hook ready)");
         }
         Err(e) => {
             HOOK_INSTALLED.store(false, Ordering::Release);
-            emit_log(format!("loaded sekiro deflect v1.0.0 safe fallback: {e}"));
+            emit_log(format!("loaded sekiro deflect v1.0.1 safe fallback: {e}"));
         }
     }
 
@@ -1048,6 +1052,7 @@ mod tests {
             "tyh050828.sekiro:icon_blade",
             ID_EVENT_ASHINA_SCROLL,
             KEY_LAST_EVENT_NODE,
+            KEY_TEMP_CORE,
         ]
         .into_iter()
         .chain(ALL_EMBER_IDS)
@@ -1061,7 +1066,7 @@ mod tests {
         assert!(manifest.contains("\"author\": \"蓝波大人\""));
         assert!(manifest.contains("\"asset\": \"sekiro_deflect_plugin.dll\""));
         assert!(manifest.contains("\"scope\": \"gameplay\""));
-        assert!(manifest.contains("\"version\": \"1.0.0\""));
+        assert!(manifest.contains("\"version\": \"1.0.1\""));
     }
 
     #[test]
