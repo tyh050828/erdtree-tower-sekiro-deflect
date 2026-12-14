@@ -11,6 +11,30 @@
 
 ---
 
+## 下载方式：完整版一键安装包 vs 创意工坊轻量版
+
+> **说明**：因创意工坊安装器出于安全限制只允许写入 `plugins/` 目录，工坊点击「安装」获取的是**轻量插件版**；包含**「余烬熔炉 · 苇名一心残卷邀战（传送青蓝海岸花海决战“血指”老翁）」**玩法的**完整版一键安装包**请在 GitHub Release 手动下载部署。
+
+- **完整版一键安装包（适配黄金树爬塔 `2.6.0 正式版 v145` + 需幽影树 DLC）**：  
+  前往 Release 页面下载 [**`ErdtreeTower-2.6.0-v145-Sekiro-FullPatch.zip`**](https://github.com/tyh050828/erdtree-tower-sekiro-deflect/releases/download/full-patch-2.6.0-v145/ErdtreeTower-2.6.0-v145-Sekiro-FullPatch.zip)（[Release 页面](https://github.com/tyh050828/erdtree-tower-sekiro-deflect/releases/tag/full-patch-2.6.0-v145)）
+- **创意工坊轻量版（`v1.0.1`）**：在黄金树爬塔启动器「创意工坊」中直接点击安装即可（无需覆盖主程序 `erdtree_tower_preview_v145.dll`）。
+
+| 对比项 | 完整版一键安装包（GitHub 手动下载） | 创意工坊轻量版（`sekiro_deflect_plugin.dll` · `v1.0.1`） |
+|---|---|---|
+| 3 枚苇名弹刀余烬 & 极简剑意 HUD | 完整支持（已内置打包 `v1.0.1` 插件并自动在 `natives.toml` 启用） | 完整支持（全职业余烬奖池刷出 + 左上角实时 HUD） |
+| 苇名残卷触发方式 | **「余烬熔炉」新增专属选项**：传送至**青蓝海岸花海**，战前暂授「犹豫，就会败北」，击败**“血指”老翁**后传回原熔炉并永久保留/领奖（阵亡收回）；后续再遇熔炉可重复挑战（老翁数值按 `×10 / ×100 / ×1000` 递进） | 普通 `?` 问号房随机事件直接触发赐福传授 |
+| 适用爬塔版本 | 纯净黄金树爬塔 `2.6.0 正式版 (v145)`（`erdtree_tower_preview_v145.dll`，保留原版 7 职业） | 黄金树爬塔 `2.6.0 正式版 (v145)` / 兼容 `v142` |
+| 联机要求 | 全队使用同一份完整版补丁（当前残卷花海决战仅支持单人开启） | 全队在创意工坊同步安装 |
+
+### 完整版一键安装与卸载说明
+1. **关闭游戏与启动器**，解压 `ErdtreeTower-2.6.0-v145-Sekiro-FullPatch.zip`。
+2. 打开解压出来的 `sekiro-2.6.0-v145-patch` 文件夹，双击运行 **`一键安装.cmd`**（自动备份原版 `erdtree_tower_preview_v145.dll` 与 `plugins\natives.toml` 到 `backup-sekiro-orig\`，部署双 DLL 并在 `plugins\natives.toml` 启用 `sekiro_deflect_plugin.dll`；若未自动识别目录，按提示拖入 MOD 目录路径即可）。
+3. **手动安装**：将 `files\erdtree_tower_preview_v145.dll` 覆盖到 2.6.0 模组根目录，将 `files\plugins\sekiro_deflect_plugin\sekiro_deflect_plugin.dll` 放到 `plugins\sekiro_deflect_plugin\` 并在 `plugins\natives.toml` 启用。
+4. **卸载还原**：完全关闭游戏后双击 **`一键卸载.cmd`**，即可还原原版宿主 DLL 与插件配置。
+5. **注意**：使用完整版期间请勿在启动器内点击「更新」，否则修改后的宿主 DLL 会被官方原版覆盖。
+
+---
+
 ## 核心特色与 3 枚戏剧性余烬
 
 无需修改任何动作包或 `regulation.bin`，在创意工坊一键安装即可在任意职业余烬奖池中刷出以下三枚苇名剑道余烬（支持 `v145` 原生余烬图标与极简 HUD）：
